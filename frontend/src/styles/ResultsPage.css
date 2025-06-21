@@ -70,3 +70,11 @@
 .produs-card a:hover {
   text-decoration: underline;
 }
+
+.fav-btn {
+  margin-left: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  vertical-align: middle;
+}

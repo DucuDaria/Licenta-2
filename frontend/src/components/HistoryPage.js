@@ -18,7 +18,7 @@ function HistoryPage() {
     <div>
       <h2>Istoric Căutări</h2>
       {cautari.length === 0 ? (
-        <p>Nu există căutări salvate.</p>
+        <p>Se încarcă....</p>
       ) : (
         <ul>
           {cautari.map((item, index) => (

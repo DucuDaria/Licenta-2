@@ -1,7 +1,4 @@
-
-import { useState, useEffect } from 'react';
-import { auth } from './services/firebase';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   BrowserRouter as Router,
   Routes,
@@ -11,7 +8,7 @@ import {
   useNavigate
 } from 'react-router-dom';
 
-
+import { auth } from './services/firebase';
 import AccountPage from './components/AccountPage';
 import HistoryPage from './components/HistoryPage';
 import AuthPage from './components/AuthPage';
@@ -20,6 +17,7 @@ import ProductsPage from './components/ProductsPage';
 import Sidebar from './components/Sidebar';
 import Rezultate from './components/rezultate'; 
 import FavoritesPage from './components/FavoritesPage';
+import MapPage from './components/MapPage';
 
 import './styles/app.css';
 import './styles/AuthPage.css';
@@ -69,8 +67,9 @@ function App() {
           <Route path="/produse" element={user ? <ProductsPage /> : <Navigate to="/auth" />} />
           <Route path="/history" element={user ? <HistoryPage /> : <Navigate to="/auth" />} />
           <Route path="/account" element={user ? <AccountPage /> : <Navigate to="/auth" />} />
-          <Route path="/rezultate" element={user ? <Rezultate /> : <Navigate to="/auth" />} /> {/* ✅ ADĂUGAT */}
-          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/rezultate" element={user ? <Rezultate /> : <Navigate to="/auth" />} />
+          <Route path="/mapa" element={user ? <MapPage /> : <Navigate to="/auth" />} />
+          <Route path="/favorites" element={user ? <FavoritesPage /> : <Navigate to="/auth" />} />
         </Routes>
       </div>
     </div>
