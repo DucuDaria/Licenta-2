@@ -13,7 +13,7 @@ function Register() {
     try {
       await createUserWithEmailAndPassword(auth, email, password);
       alert('Cont creat cu succes!');
-      navigate('/home'); // Sau /login daca vrei
+      navigate('/home'); 
     } catch (error) {
       alert(error.message);
     }

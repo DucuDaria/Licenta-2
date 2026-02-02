@@ -17,7 +17,6 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// Hook de autentificare global
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {

@@ -5,8 +5,8 @@ import Paginator from './Paginator';
 import { useNavigate } from 'react-router-dom';
 
 const ProductsList = () => {
-  const [toateProdusele, setToateProdusele] = useState([]); // 🟡 toate produsele din API
-  const [produse, setProduse] = useState([]); // 🔵 doar pagina curentă
+  const [toateProdusele, setToateProdusele] = useState([]); 
+  const [produse, setProduse] = useState([]); 
   const [paginaCurenta, setPaginaCurenta] = useState(1);
   const [dimensiunePagina, setDimensiunePagina] = useState(10);
   const [filtru, setFiltru] = useState('');

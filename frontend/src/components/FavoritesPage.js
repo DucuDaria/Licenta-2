@@ -1,17 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import { auth, db } from '../services/firebase';
 import { collection, getDocs } from 'firebase/firestore';
-import '../styles/ResultsPage.css'; // poți folosi același stil ca la rezultate
+import '../styles/Favorites.css'; 
 
 function FavoritesPage() {
   const [produseFavorite, setProduseFavorite] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const magazineMap = {
+    1: "Lidl",
+    2: "Carrefour",
+    3: "Mega Image",
+   
+  };
 
   useEffect(() => {
     const fetchFavorites = async () => {
       const user = auth.currentUser;
       if (!user) {
         alert("Trebuie să fii autentificat!");
+        setLoading(false);
         return;
       }
 
@@ -41,10 +49,10 @@ function FavoritesPage() {
           {produseFavorite.map((produs) => (
             <li key={produs.id} className="produs-card">
               <strong>{produs.denumire}</strong> – {produs.pret} lei<br />
-              <a href={produs.link_cumparare} target="_blank" rel="noopener noreferrer">
-                Cumpără {produs.link_cumparare}
+              <a href={produs.link_cumparare} target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-word', maxWidth: '100%', display: 'inline-block' }}>
+                Cumpără
               </a><br />
-              ID Magazin: {produs.id_magazin}
+              Magazin: {magazineMap[produs.id_magazin] ?? produs.id_magazin ?? 'necunoscut'}
             </li>
           ))}
         </ul>

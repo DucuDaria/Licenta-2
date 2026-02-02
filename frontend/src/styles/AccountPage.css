@@ -1,0 +1,139 @@
+.account-container {
+  padding: 2.5rem 1.5rem;
+  background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+  border-radius: 20px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  font-family: 'Segoe UI', sans-serif;
+  color: #1f2937;
+  max-width: 1000px;
+  margin: 3rem auto;
+  animation: fadeIn 0.6s ease;
+  transition: all 0.3s ease;
+}
+
+.account-container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #0d3b66;
+  text-align: center;
+  border-bottom: 2px solid #ccefff;
+  padding-bottom: 0.5rem;
+}
+
+.account-container h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #10b981;
+  text-align: center;
+}
+
+.account-container p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #d6f0f2;
+  animation: fadeInUp 0.5s ease;
+}
+
+/* Badge container */
+.badge-box {
+  margin: 2rem auto;
+  border-left: 6px solid;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  background-color: #f9fafa;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  max-width: 600px;
+  transition: all 0.3s ease;
+}
+
+.badge-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.4rem;
+}
+
+.badge-reason {
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.badge-green {
+  border-color: #10b981;
+}
+
+.badge-orange {
+  border-color: #fbbf24;
+}
+
+.badge-gray {
+  border-color: #9ca3af;
+}
+
+/* Top list */
+.top-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.top-list li {
+  background-color: #f0fdfa;
+  padding: 0.75rem 1.2rem;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.term {
+  font-weight: 600;
+  color: #0f3e54;
+}
+
+.count {
+  font-weight: 700;
+  color: #10b981;
+}
+
+/* Chart container */
+.chart-wrapper {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

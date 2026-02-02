@@ -1,80 +1,223 @@
-/* Container general */
-.rezultate-container {
-  padding: 2rem;
-  font-family: Arial, sans-serif;
-  background-color: #f5fff5; /* foarte deschis verde */
-  min-height: 100vh;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #dbe4ea;
+  color: #1c2c3c;
 }
 
-/* Bara de filtre */
+.rezultate-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #f0f4f8;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.rezultate-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #1b2a38;
+}
+
+.rezultate-container em {
+  font-style: normal;
+  font-weight: 600;
+  color: #145374;
+}
+.warning-box {
+  color: #c82333;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  background: none;
+  border: none;
+  padding: 0;
+  display: block;
+  font-size: 0.9rem;
+}
+
+/* 🔹 Butoane filtre */
 .filtre-box {
-  background-color: #d4f8d4; /* verde deschis */
-  border: 2px solid #a0e6a0;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
-  border-radius: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 1.2rem auto;
 }
 
-/* Butoane de filtrare */
 .filtru-btn {
-  background-color: #2e7d32; /* verde inchis */
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  font-weight: bold;
-  border-radius: 5px;
+  background-color: #e2eaf3;
+  color: #1c3a57;
+  border: 1px solid #c0d4e3;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
 }
 
 .filtru-btn:hover {
-  background-color: #256428;
+  background-color: #c8daeb;
+  border-color: #a8bed2;
 }
 
-/* Lista de produse */
+/* 🔹 Listă produse */
 .produse-lista {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
   padding: 0;
-  margin: 0;
+  margin: 2rem 0;
+  justify-items: center;
+  justify-content: center; /* 🆕 centru grilă */
 }
 
-/* Card produs individual */
 .produs-card {
-  background-color: white;
-  border: 1px solid #ccc;
+  background-color: #ffffff;
+  border-radius: 10px;
   padding: 1rem;
-  margin-bottom: 1rem;
-  border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-  transition: transform 0.1s ease-in-out;
+  width: 100%;
+  max-width: 260px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease;
 }
 
 .produs-card:hover {
-  transform: scale(1.01);
+  transform: translateY(-3px);
 }
 
-.produs-card a {
-  color: #1a73e8;
-  text-decoration: none;
-  font-weight: bold;
+.cel-mai-ieftin {
+  background-color: #2be721;
+  border-color: #28a745;
 }
 
-.produs-card a:hover {
-  text-decoration: underline;
+/* 🔹 Etichetă preț minim */
+.ribbon {
+  position: absolute;
+  top: 6px;
+  left: -5px;
+  background-color: #28a745;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
 }
 
+/* 🔹 Imagine produs */
+.produs-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  object-fit: contain;
+  max-height: 130px;
+  margin-bottom: 0.5rem;
+}
+
+.produs-card strong {
+  display: block;
+  font-size: 1rem;
+  margin: 0.4rem 0;
+  color: #143a52;
+}
+
+/* 🔹 Buton favorit */
 .fav-btn {
-  margin-left: 10px;
   background: none;
   border: none;
   cursor: pointer;
-  vertical-align: middle;
+  margin-top: 0.2rem;
+}
+
+/* 🔹 Link cumpărare */
+a {
+  text-decoration: none;
+  color: #1c4966;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.paginare {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+.paginare button {
+  background-color: #1b4f72;
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.paginare button:hover {
+  background-color: #123a58;
+}
+
+.paginare button:disabled {
+  background-color: #a3b9cc;
+  cursor: not-allowed;
+}
+
+.grafic-container {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #edf5fa;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 90, 150, 0.05);
+  text-align: center;
+}
+
+/* 🔹 Responsive */
+@media (max-width: 768px) {
+  .rezultate-container {
+    padding: 1rem;
+  }
+
+  .filtre-box {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .paginare {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .produse-lista {
+  list-style: none;
+  display: flex;               /* 🆕 Flex layout */
+  flex-wrap: wrap;             /* 🆕 Împachetare pe mai multe rânduri */
+  justify-content: center;     /* 🆕 Centrează toate cardurile */
+  gap: 1.5rem;                 /* 🆕 Spațiu între carduri */
+  padding: 0;
+  margin: 2rem 0;
+}
+
+.warning-box {
+  background-color: #ffe8e8;
+  border-left: 6px solid #c82333;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: inline-block;
+  text-align: left;
+}
+
 }

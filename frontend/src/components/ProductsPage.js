@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { getAllProduse } from '../services/api';
-// În ProductsPage sau Rezultate
 import ProductsList from './ProductsList';
 
 

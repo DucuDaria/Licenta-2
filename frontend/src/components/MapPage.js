@@ -1,17 +1,30 @@
 import React, { useEffect, useState } from 'react';
 import { GoogleMap, Marker, LoadScript } from '@react-google-maps/api';
+import { useLocation } from 'react-router-dom';
 import axios from 'axios';
+import '../styles/MapPage.css';
 
 const containerStyle = {
   width: '100%',
   height: '500px'
 };
 
+const MAGAZINE = {
+  1: "Lidl",
+  2: "Carrefour",
+  3: "Mega Image",
+  4: "Auchan",
+  5: "Profi",
+  6: "Selgros",
+  7: "Metro"
+};
+
 function MapPage() {
   const [currentPosition, setCurrentPosition] = useState(null);
-  const [complementare, setComplementare] = useState([]);
+  const [recomandari, setRecomandari] = useState([]);
+  const [magazinNume, setMagazinNume] = useState('');
+  const location = useLocation();
 
-  // Obține locația curentă
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -28,25 +41,40 @@ function MapPage() {
     } else {
       alert("Geolocația nu este suportată de browser.");
     }
-  }, []);
 
-  // Încarcă produse complementare simplu din baza de date
-  useEffect(() => {
-    const fetchComplementare = async () => {
+    const queryParams = new URLSearchParams(location.search);
+    const idMagazin = queryParams.get('id');
+    const termenOriginal = queryParams.get('termen') || queryParams.get('denumire');
+
+    if (!idMagazin || !termenOriginal) {
+      console.warn("⚠️ Lipsesc parametrii necesari din URL.");
+      return;
+    }
+
+    const nume = MAGAZINE[idMagazin];
+    setMagazinNume(nume || `Magazin #${idMagazin}`);
+
+    const fetchRecomandari = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/favorites/complementare-simple`);
-        setComplementare(res.data);
+        const res = await axios.get('http://localhost:5000/api/recomandari/recomandari', {
+          params: {
+            id: idMagazin,
+            termen: termenOriginal
+          }
+        });
+        setRecomandari(res.data);
       } catch (err) {
-        console.error("Eroare la încărcarea produselor complementare:", err);
+        console.error("❌ Eroare la încărcarea recomandărilor:", err);
       }
     };
 
-    fetchComplementare();
-  }, []);
+    fetchRecomandari();
+  }, [location.search]);
 
   return (
-    <div style={{ padding: '2rem' }}>
+    <div className="map-page-container">
       <h2>Harta locației tale</h2>
+
       <LoadScript googleMapsApiKey="AIzaSyBhRRb9P-o1mCLXV-OBfufhY4rkXwoYNR8">
         {currentPosition ? (
           <GoogleMap
@@ -61,23 +89,17 @@ function MapPage() {
         )}
       </LoadScript>
 
-      <div style={{ marginTop: '3rem' }}>
-        <h3>Recomandări de produse complementare</h3>
-        {complementare.length === 0 ? (
+      <div className="recomandari-section">
+        <h3>Recomandări din {magazinNume}</h3>
+        {recomandari.length === 0 ? (
           <p>Nu există recomandări momentan.</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            {complementare.map((produs) => (
-              <li
-                key={produs.ID}
-                style={{
-                  marginBottom: '1rem',
-                  padding: '0.5rem',
-                  borderBottom: '1px solid #ccc'
-                }}
-              >
-                <strong>{produs.DENUMIRE}</strong> – {produs.PRET} lei <br />
-                <em>Categorie:</em> {produs.CATEGORIE}
+          <ul className="recomandari-list">
+            {recomandari.map((produs) => (
+              <li key={produs.id} className="recomandare-item">
+                <strong>{produs.denumire}</strong> – {produs.pret} lei<br />
+                <em>Magazin:</em> {magazinNume}<br />
+                <a href={produs.link_cumparare} target="_blank" rel="noopener noreferrer">Cumpără</a>
               </li>
             ))}
           </ul>

@@ -1,0 +1,145 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #e9f3fb;
+  overflow-y: scroll;
+  color: #1b2d40;
+}
+
+/* Container principal */
+.choice-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem 2.5rem;
+  background-color: #f5faff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* Titlu */
+.choice-container h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #2a5d8f;
+  text-align: center;
+}
+
+.choice-container em {
+  color: #1b4f72;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Grup butoane */
+.button-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.button-group button {
+  background-color: #d0e8ff;
+  color: #1b4f72;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.button-group button:hover {
+  background-color: #b5dbff;
+  transform: translateY(-1px);
+}
+
+/* Formular */
+.brand-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+/* Etichete și câmpuri */
+.brand-form label {
+  font-weight: 500;
+  color: #2a5d8f;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* Select dropdown */
+.brand-form select {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #c0d7e9;
+  background-color: #fff;
+  font-size: 1rem;
+}
+
+/* Checkbox bine plasat */
+.brand-form .checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+  color: #1b4f72;
+}
+
+.brand-form input[type="checkbox"] {
+  accent-color: #1b4f72;
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+}
+
+/* Buton submit */
+.brand-form button[type="submit"] {
+  align-self: flex-start;
+  background-color: #2a5d8f;
+  color: white;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.brand-form button[type="submit"]:hover {
+  background-color: #1b4f72;
+}
+
+.brand-form button:disabled {
+  background-color: #a3b9cc;
+  cursor: not-allowed;
+}
+
+.brand-form p {
+  margin: 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .choice-container {
+    margin: 1rem;
+    padding: 1.2rem;
+  }
+
+  .choice-container h2 {
+    font-size: 1.6rem;
+  }
+
+  .brand-form button[type="submit"] {
+    width: 100%;
+  }
+}

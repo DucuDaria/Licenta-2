@@ -1,20 +1,146 @@
-.products-list {
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #d9e3ec;
+  color: #1b2d40;
+  overflow-y: scroll;
+}
+
+.rezultate-container {
+  max-width: 1100px;
+  margin: 2rem auto;
   padding: 2rem;
+  background-color: #f2f6fa;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  text-align: center;
 }
 
-table {
+.rezultate-container h2 {
+  font-size: 1.7rem;
+  margin-bottom: 1.2rem;
+  color: #18344a;
+}
+
+.rezultate-container em {
+  color: #145374;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* === Grup box === */
+.grup-box {
+  background-color: #e6eef4;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem auto;
+  max-width: 1000px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+  text-align: center;
+}
+
+.grup-box h3 {
+  font-size: 1.3rem;
+  color: #1b2f44;
+  margin-bottom: 1rem;
+}
+
+.grup-box > strong {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #cc0000;
+}
+
+/* === Lista produse === */
+.produse-lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  margin: 2rem 0;
+  justify-items: center;
+  justify-content: center; /* 🆕 centru grilă */
+}
+
+/* === Card produs === */
+.produs-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 1rem;
   width: 100%;
-  border-collapse: collapse;
+  max-width: 260px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+
+.produs-card:hover {
+  transform: translateY(-4px);
+}
+
+.produs-img {
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  margin: 0.5rem 0;
+  border-radius: 6px;
+}
+
+.fav-btn {
+  background: none;
+  border: none;
+  margin-top: 0.3rem;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: #1b4f72;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* === Grafic === */
+.grafic-container {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #f0f7fb;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 90, 150, 0.05);
+  text-align: center;
+}
+
+/* === Eroare === */
+.eroare {
+  color: #c62828;
+  font-weight: bold;
   margin-top: 1rem;
 }
 
-th, td {
-  border: 1px solid #ddd;
-  padding: 0.5rem;
-  text-align: left;
-}
+/* === Responsive === */
+@media (max-width: 768px) {
+  .rezultate-container {
+    padding: 1rem;
+  }
 
-input {
-  margin-top: 1rem;
-  padding: 0.5rem;
+  .grup-box {
+    padding: 1rem;
+  }
+
+  .produse-lista {
+  list-style: none;
+  display: flex;               /* 🆕 Flex layout */
+  flex-wrap: wrap;             /* 🆕 Împachetare pe mai multe rânduri */
+  justify-content: center;     /* 🆕 Centrează toate cardurile */
+  gap: 1.5rem;                 /* 🆕 Spațiu între carduri */
+  padding: 0;
+  margin: 2rem 0;
+}
 }

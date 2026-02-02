@@ -1,0 +1,31 @@
+.not-found-container {
+  text-align: center;
+  padding: 3rem 1rem;
+  margin: 0 auto;
+  max-width: 600px;
+  border-radius: 16px;
+  background: #f5f9fc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.not-found-container h2 {
+  font-size: 1.6rem;
+  color: #1c3a57;
+  margin-bottom: 2rem;
+}
+
+.not-found-container button {
+  background-color: #2f80ed;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.not-found-container button:hover {
+  background-color: #2368c4;
+}

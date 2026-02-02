@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { auth } from '../services/firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
@@ -9,50 +9,57 @@ function AuthPage() {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    await auth.signOut();
-    navigate('/auth');
-  };
-
-  const saveUserToOracle = async (user) => {
-    try {
-      await fetch('http://localhost:5000/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          uid: user.uid,
-          email: user.email,
-          parola: password,
-          displayName: user.displayName || ''
-        })
-      });
-    } catch (err) {
-      console.error('Eroare la salvare utilizator Oracle:', err);
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      navigate('/home');
     }
-  };
+  }, [navigate]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      await saveUserToOracle(userCredential.user); // 🔄 adaugă în Oracle
-      alert('Autentificare reușită!');
-      navigate('/home');
+      const res = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, parola: password })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem('token', data.token);
+        // Also login with Firebase
+        await signInWithEmailAndPassword(auth, email, password);
+        navigate('/home');
+      } else {
+        alert(data.error || 'Eroare la autentificare');
+      }
     } catch (error) {
-      alert(error.message);
+      console.error(error);
+      alert('Eroare la conectare');
     }
   };
 
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      await saveUserToOracle(userCredential.user); // 🔄 adaugă în Oracle
-      alert('Cont creat cu succes!');
-      navigate('/home');
+      const res = await fetch('http://localhost:5000/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, parola: password })
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || 'Eroare la înregistrare');
+      }
+
+      await createUserWithEmailAndPassword(auth, email, password);
+      await handleLogin(e); 
     } catch (error) {
       console.error('Register error:', error);
-      alert(`Eroare la înregistrare: ${error.code} - ${error.message}`);
+      alert(error.message || 'Eroare la înregistrare');
     }
   };
 
@@ -76,7 +83,7 @@ function AuthPage() {
             required
           />
           <div className="buttons">
-            <button type="submit">Login</button>
+            <button type="submit">Log In</button>
             <button type="button" onClick={handleRegister}>
               Înregistrează-te
             </button>

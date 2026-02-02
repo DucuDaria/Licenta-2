@@ -3,3 +3,9 @@
 /frontend/.cache/
 /**/.cache/
 *.pack
+/backend/.env
+/frontend/.env
+/frontend/localhost-key.pem
+/frontend/localhost.pem
+/frontend/src/firebase.js
+node_modules
